@@ -1,25 +1,53 @@
 
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 
-export function Hero({ onOpenCreateWorkspace, onOpenDemo }) {
+export function Hero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const showcaseSlides = [
+    {
+      src: "/images/vyxel-dashboard-hero.png",
+      alt: "Vyxel Enterprise Visa Operations Platform Dashboard",
+      label: "Unified Operations Command Center",
+    },
+    {
+      src: "/images/dag-execution-gates.png",
+      alt: "Vyxel 41-Task Deterministic Visa Workflow DAG Gates",
+      label: "Deterministic 41-Task DAG Execution",
+    },
+    {
+      src: "/images/applicant-dossier-intake-laptop.png",
+      alt: "Vyxel OCR Passport and Emirates ID Dossier Intake",
+      label: "OCR Passport & Emirates ID Verification",
+    },
+    {
+      src: "/images/vyxel-integrations-laptop.jpg",
+      alt: "Vyxel Multi-Branch Workspace, WhatsApp and HRMS Integrations",
+      label: "WhatsApp Cloud API & Integrated HRMS",
+    },
+  ];
+
   const valuePillars = [
     {
-      lead: "Deterministic DAG execution for every candidate, case, and visa route.",
+      lead: "Deterministic DAG execution for every candidate, case, and UAE visa route.",
       detail:
-        "41 leaf tasks materialized with dependsOn blocking, automatic pool assignment, and zero process deviation.",
+        "41 leaf tasks materialized across MOHRE, ICP, GDRFA, Amer & Tasheel with dependsOn blocking and zero process deviation.",
     },
     {
       lead: "Protect compliance with Maker-Checker document governance.",
       detail:
-        "Separate initial document verification from supervisor sign-off, surfacing discrepancies and preventing costly ministry portal rejections.",
+        "Separate OCR passport & Emirates ID verification from supervisor sign-off, surfacing discrepancies and preventing costly ministry rejections.",
     },
     {
       lead: "Keep candidates and employers informed with automated WhatsApp updates.",
       detail:
-        "Reduce operational friction, eliminate manual status texting, and balance processor attendance with integrated operations HRMS.",
+        "Reduce inbound status calls, trigger Vyxel Sign contracts automatically, and manage processor attendance with built-in UAE WPS HRMS.",
     },
   ];
+
+  const currentSlide = showcaseSlides[activeSlide];
 
   return (
     <section className="relative pt-44 pb-20 lg:pt-52 lg:pb-28 overflow-hidden bg-gradient-to-r from-white via-[#F2F7FE] to-[#D9EAFE] border-b border-[#E2E8F0]">
@@ -29,7 +57,7 @@ export function Hero({ onOpenCreateWorkspace, onOpenDemo }) {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* =========================================================================
-              LEFT COLUMN: Fintech Frame with Dashboard Image + Coral Accent + 4 Dots
+              LEFT COLUMN: Fintech Frame with Interactive Dashboard Showcase + 4 Dots
               ========================================================================= */}
           <div className="lg:col-span-6 flex flex-col items-center">
             <div className="relative w-full max-w-[620px]">
@@ -44,35 +72,52 @@ export function Hero({ onOpenCreateWorkspace, onOpenDemo }) {
                 {/* Dashboard Image Card */}
                 <div className="relative rounded-2xl overflow-hidden shadow-[0_14px_36px_rgba(16,42,86,0.12)] border border-white/90 bg-white">
                   <img
-                    src="/images/vyxel-dashboard-hero.png"
-                    alt="Vyxel Enterprise Operations Platform Dashboard"
+                    src={currentSlide.src}
+                    alt={currentSlide.alt}
+                    width="1200"
+                    height="780"
                     className="w-full h-auto object-cover rounded-2xl block"
                     loading="eager"
                   />
                 </div>
               </div>
 
-              {/* 4 Carousel Pagination Dots (Below Card) */}
-              <div className="flex items-center justify-center gap-2 pt-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#102A56]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CBD5E1]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CBD5E1]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CBD5E1]" />
+              {/* Interactive Carousel Pagination Dots (Below Card) */}
+              <div
+                className="flex items-center justify-center gap-2.5 pt-5"
+                role="tablist"
+                aria-label="Platform preview slides"
+              >
+                {showcaseSlides.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSlide === idx}
+                    aria-label={`Show ${slide.label}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      activeSlide === idx
+                        ? "w-6 bg-[#102A56]"
+                        : "w-2 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
 
           {/* =========================================================================
-              RIGHT COLUMN: Exact Reference Headline, Circular Blue Checkmarks & Pill CTA
+              RIGHT COLUMN: Editorial Headline, Circular Blue Checkmarks & Pill CTA
               ========================================================================= */}
           <div className="lg:col-span-6 space-y-7 text-left">
             {/* Editorial Serif + Bold Sans Headline */}
             <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-normal text-[#102A56] tracking-tight leading-[1.22] font-serif">
-              The Operations{" "}
+              The Operating System for{" "}
               <span className="font-sans font-extrabold text-[#102A56]">
-                Automation Platform
+                Visa Processing
               </span>{" "}
-              Powering Modern Visa & Manpower Operations
+              &amp; Manpower Agencies
             </h1>
 
             {/* 3 Checked Value Pillars */}
@@ -93,14 +138,14 @@ export function Hero({ onOpenCreateWorkspace, onOpenDemo }) {
               ))}
             </div>
 
-            {/* Exact Single Pill CTA Button */}
+            {/* Primary Solutions CTA */}
             <div className="pt-2">
-              <button
-                onClick={onOpenCreateWorkspace}
-                className="px-8 py-3 rounded-full border border-[#102A56] bg-white hover:bg-[#102A56] text-[#102A56] hover:text-white font-semibold text-sm tracking-wide transition-all shadow-sm active:scale-[0.98]"
+              <Link
+                to="/solutions"
+                className="inline-flex items-center justify-center px-8 py-3 rounded-full border border-[#102A56] bg-white hover:bg-[#102A56] text-[#102A56] hover:text-white font-semibold text-sm tracking-wide transition-all shadow-sm active:scale-[0.98]"
               >
                 Explore Our Industry Solutions
-              </button>
+              </Link>
             </div>
           </div>
         </div>

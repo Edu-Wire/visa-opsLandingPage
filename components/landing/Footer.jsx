@@ -8,16 +8,16 @@ export function Footer({ onOpenCreateWorkspace, onOpenDemo }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-5 gap-8 lg:gap-10">
           
-          {/* Col 1: Brand (spans 2 cols on md+) */}
+          {/* Col 1: Brand (Dark Background Variant) */}
           <div className="col-span-2 space-y-3">
             <Link to="/" className="inline-block">
-              <div className="bg-white px-2.5 py-1.5 rounded-lg shadow-sm w-fit">
-                <img
-                  src="/images/vyxel-logo.png"
-                  alt="Vyxel Logo"
-                  className="h-6 w-auto object-contain"
-                />
-              </div>
+              <img
+                src="/images/vyxel-logo-dark.png"
+                alt="Vyxel VisaOps Logo"
+                width="139"
+                height="40"
+                className="h-9 sm:h-10 w-auto object-contain"
+              />
             </Link>
             <p className="text-xs text-[#94A3B8] leading-relaxed max-w-sm">
               Deterministic operating system for visa processing, document governance, and cross-border manpower operations.
@@ -52,10 +52,10 @@ export function Footer({ onOpenCreateWorkspace, onOpenDemo }) {
             </ul>
           </div>
 
-          {/* Col 3: Trust & Security Links (Existing Pages Only) */}
+          {/* Col 3: Trust & Legal Links */}
           <div className="space-y-2.5">
             <h4 className="text-xs font-bold text-white tracking-wider">
-              Trust &amp; Governance
+              Trust &amp; Legal
             </h4>
             <ul className="space-y-2 text-[#94A3B8]">
               <li>
@@ -66,6 +66,16 @@ export function Footer({ onOpenCreateWorkspace, onOpenDemo }) {
               <li>
                 <Link to="/security" className="hover:text-white transition-colors">
                   Security Architecture
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-white transition-colors">
+                  Terms of Service
                 </Link>
               </li>
             </ul>
@@ -89,6 +99,11 @@ export function Footer({ onOpenCreateWorkspace, onOpenDemo }) {
                 </Link>
               </li>
               <li>
+                <Link to="/contact#support" className="hover:text-white transition-colors">
+                  Agency Support
+                </Link>
+              </li>
+              <li>
                 <button
                   type="button"
                   onClick={onOpenDemo}
@@ -104,11 +119,26 @@ export function Footer({ onOpenCreateWorkspace, onOpenDemo }) {
 
         {/* Bottom Compact Bar */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-[#64748B]">
-          <div>
+          <div suppressHydrationWarning>
             © {new Date().getFullYear()} Vyxel Operations Technologies. All rights reserved.
           </div>
-          <div className="flex items-center gap-4 text-[#94A3B8]">
-            <span>Encrypted Multi-Tenant SaaS</span>
+          <div className="flex flex-wrap items-center gap-4 text-[#94A3B8]">
+            <Link to="/privacy" className="hover:text-white transition-colors">
+              Privacy
+            </Link>
+            <span>•</span>
+            <Link to="/terms" className="hover:text-white transition-colors">
+              Terms
+            </Link>
+            <span>•</span>
+            <a
+              href="https://digi-wire.com/products"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              DigiWire Products
+            </a>
             <span>•</span>
             <span>GDPR &amp; UAE Compliance Ready</span>
           </div>

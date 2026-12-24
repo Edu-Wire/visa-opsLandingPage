@@ -1,0 +1,23 @@
+# Vyxel VisaOps
+
+> Deterministic Operating System for Visa Processing, Document Governance, WhatsApp Automation & Manpower Operations (UAE & GCC).
+
+Vyxel VisaOps (https://visaops.digi-wire.com/) is a multi-tenant operations CRM built by DigiWire (https://digi-wire.com/products) for UAE typing centers, immigration consultancies, and manpower outsourcing agencies operating across MOHRE, ICP, GDRFA Dubai, Amer, Tasheel, Saudi Qiwa, and Qatar MoL workflows.
+
+## Core Platform Pages
+
+- Home: https://visaops.digi-wire.com/
+- Industry Solutions (Typing Centers, Immigration Agencies, Manpower Outsourcing): https://visaops.digi-wire.com/solutions
+- Deterministic 41-Task Workflow DAG Engine: https://visaops.digi-wire.com/workflow
+- Platform Features (OCR Passport/Emirates ID Extraction, WhatsApp Cloud API, UAE WPS HRMS): https://visaops.digi-wire.com/features
+- Maker-Checker Document Governance & SHA-256 Audit Logs: https://visaops.digi-wire.com/governance
+- Multi-Tenant Security Architecture (companyId Isolation, AWS S3 AES-256, UAE PDPL & GDPR): https://visaops.digi-wire.com/security
+- Request a Free Demo: https://visaops.digi-wire.com/get-started
+- Contact Sales & Support: https://visaops.digi-wire.com/contact
+- Privacy Policy: https://visaops.digi-wire.com/privacy
+- Terms of Service: https://visaops.digi-wire.com/terms
+
+## Ecosystem Integrations
+
+- Vyxel Sign: Automated candidate offer letter and employment contract signing (https://digi-wire.com/products)
+- Vyxel Connect: Automated WhatsApp milestone updates, entry permit PDFs, and expiry reminders (https://digi-wire.com/products)

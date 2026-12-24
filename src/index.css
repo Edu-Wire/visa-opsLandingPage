@@ -82,3 +82,47 @@ body {
 .section-dark span.muted {
   color: #B8C5D9;
 }
+
+/* Lightweight entrance animations replacing missing tailwindcss-animate plugin */
+@keyframes vyxelFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vyxelZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vyxelSlideTop {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in.fade-in {
+  animation: vyxelFadeIn 0.2s ease-out both;
+}
+
+.animate-in.zoom-in-95 {
+  animation: vyxelZoomIn 0.2s ease-out both;
+}
+
+.animate-in.slide-in-from-top-4 {
+  animation: vyxelSlideTop 0.2s ease-out both;
+}

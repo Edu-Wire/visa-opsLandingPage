@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import { submitContactEnquiry } from "@/src/services/api";
 
-export function GetStartedSection() {
+export function GetStartedSection({ mode = "demo" }) {
+  const isContactMode = mode === "contact";
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -105,20 +106,28 @@ export function GetStartedSection() {
             <div className="space-y-4 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold tracking-wide border border-white/10">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>EXPERIENCE VYXEL LIVE</span>
+                <span>{isContactMode ? "UAE & GCC SALES & SUPPORT" : "EXPERIENCE VYXEL LIVE"}</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-white tracking-tight leading-[1.1]">
-                Request a Free Demo
+                {isContactMode ? "Contact Sales & Agency Support" : "Request a Free Demo"}
               </h1>
 
               {/* Main Explainer Paragraph */}
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-sans">
-                <strong className="text-white font-semibold">See Vyxel in action with your own operations in mind.</strong> Schedule a personalized live walkthrough of deterministic visa pipelines, maker-checker document queues, and automated client communication tailored to your jurisdiction.
+                <strong className="text-white font-semibold">
+                  {isContactMode
+                    ? "Speak with our UAE & GCC onboarding engineers."
+                    : "See Vyxel in action with your own operations in mind."}
+                </strong>{" "}
+                Schedule a personalized live walkthrough of deterministic MOHRE/ICP visa pipelines, maker-checker document queues, OCR verification, and automated WhatsApp updates tailored to your agency.
               </p>
 
-              {/* Secondary Support Paragraph */}
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl font-sans pt-1">
+              {/* Secondary Support Paragraph with valid #support anchor */}
+              <p
+                id="support"
+                className="scroll-mt-32 text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl font-sans pt-1"
+              >
                 <strong className="text-slate-200 font-semibold">Already an active agency with a support enquiry?</strong> Email{" "}
                 <a
                   href="mailto:support@vyxel.com"
@@ -126,13 +135,7 @@ export function GetStartedSection() {
                 >
                   support@vyxel.com
                 </a>{" "}
-                or visit our{" "}
-                <a
-                  href="#support"
-                  className="text-blue-400 hover:text-blue-300 underline transition-colors"
-                >
-                  Help Center
-                </a>.
+                or submit the form on this page with your workspace ID for priority assistance.
               </p>
             </div>
 
@@ -347,7 +350,15 @@ export function GetStartedSection() {
 
                     {/* Micro Privacy Disclaimer */}
                     <p className="text-[11px] text-slate-400 text-center leading-relaxed pt-1">
-                      By submitting, you agree to Vyxel&apos;s Terms of Service. Your request is processed securely and kept 100% confidential.
+                      By submitting, you agree to Vyxel&apos;s{" "}
+                      <Link to="/terms" className="text-[#1747E8] hover:underline">
+                        Terms of Service
+                      </Link>{" "}
+                      and{" "}
+                      <Link to="/privacy" className="text-[#1747E8] hover:underline">
+                        Privacy Policy
+                      </Link>
+                      . Your request is processed securely and kept 100% confidential.
                     </p>
 
                   </form>

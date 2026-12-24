@@ -33,12 +33,12 @@ export function Navbar({ onOpenCreateWorkspace, onOpenDemo }) {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5 truncate">
             <span className="font-semibold text-blue-300">Featured Guide:</span>
-            <a
-              href="/workflow"
+            <Link
+              to="/workflow"
               className="text-slate-200 hover:text-white hover:underline truncate transition-colors"
             >
               How Deterministic DAG Workflows Prevent Costly Visa Rejections?
-            </a>
+            </Link>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-slate-300 shrink-0 font-medium">
             <Link
@@ -48,9 +48,9 @@ export function Navbar({ onOpenCreateWorkspace, onOpenDemo }) {
               Contact Sales
             </Link>
             <span className="text-slate-500">|</span>
-            <a href="#support" className="hover:text-white transition-colors tracking-wide">
+            <Link to="/contact#support" className="hover:text-white transition-colors tracking-wide">
               Support
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -64,11 +64,13 @@ export function Navbar({ onOpenCreateWorkspace, onOpenDemo }) {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
+        {/* Brand Logo (Light Background Variant) */}
         <Link to="/" className="flex items-center group">
           <img
             src="/images/vyxel-logo.png"
-            alt="Vyxel Logo"
+            alt="Vyxel VisaOps Logo"
+            width="153"
+            height="44"
             className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
         </Link>

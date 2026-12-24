@@ -59,6 +59,14 @@ export default {
           "Roboto",
           "sans-serif",
         ],
+        serif: [
+          "'Playfair Display'",
+          "Georgia",
+          "Cambria",
+          "'Times New Roman'",
+          "Times",
+          "serif",
+        ],
         mono: [
           "ui-monospace",
           "SFMono-Regular",
@@ -69,11 +77,24 @@ export default {
           "monospace",
         ],
       },
+      screens: {
+        xs: "475px",
+      },
+      spacing: {
+        4.5: "1.125rem",
+        13: "3.25rem",
+        18: "4.5rem",
+      },
+      inset: {
+        "1/6": "16.666667%",
+      },
       borderRadius: {
         button: "11px",
         card: "16px",
       },
       boxShadow: {
+        "2xs": "0 1px 2px 0 rgba(16, 42, 86, 0.03)",
+        xs: "0 1px 3px 0 rgba(16, 42, 86, 0.05)",
         subtle: "0 1px 3px 0 rgba(16, 42, 86, 0.05), 0 1px 2px -1px rgba(16, 42, 86, 0.05)",
         card: "0 4px 20px -2px rgba(16, 42, 86, 0.06)",
         cardHover: "0 10px 25px -4px rgba(23, 71, 232, 0.12)",

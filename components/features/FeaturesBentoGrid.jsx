@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Users,
   Clock,
@@ -45,7 +46,7 @@ export function FeaturesBentoGrid({ onOpenDemo, onOpenCreateWorkspace }) {
           {/* =========================================================================
               CARD 1: Native HRMS (Built-in HR & Payroll)
               ========================================================================= */}
-          <div className="rounded-3xl bg-white p-7 sm:p-8 border border-slate-200/80 shadow-[0_4px_24px_rgba(16,42,86,0.05)] hover:shadow-[0_12px_36px_rgba(16,42,86,0.1)] transition-all duration-300 flex flex-col justify-between group">
+          <div id="hrms" className="rounded-3xl bg-white p-7 sm:p-8 border border-slate-200/80 shadow-[0_4px_24px_rgba(16,42,86,0.05)] hover:shadow-[0_12px_36px_rgba(16,42,86,0.1)] transition-all duration-300 flex flex-col justify-between group">
             <div>
               {/* Card Icon & Header */}
               <div className="flex items-center justify-between mb-6">
@@ -96,11 +97,14 @@ export function FeaturesBentoGrid({ onOpenDemo, onOpenCreateWorkspace }) {
               </div>
             </div>
 
-            {/* Bottom Accent */}
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8]">
+            {/* Bottom Action */}
+            <Link
+              to="/workflow"
+              className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8] hover:text-blue-800 transition-colors"
+            >
               <span>Leave &amp; Commission Routing</span>
               <span>→</span>
-            </div>
+            </Link>
           </div>
 
 
@@ -158,11 +162,14 @@ export function FeaturesBentoGrid({ onOpenDemo, onOpenCreateWorkspace }) {
               </div>
             </div>
 
-            {/* Bottom Accent */}
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8]">
+            {/* Bottom Action */}
+            <Link
+              to="/security"
+              className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8] hover:text-blue-800 transition-colors"
+            >
               <span>Explore Security Architecture</span>
               <span>→</span>
-            </div>
+            </Link>
           </div>
 
 
@@ -220,11 +227,14 @@ export function FeaturesBentoGrid({ onOpenDemo, onOpenCreateWorkspace }) {
               </div>
             </div>
 
-            {/* Bottom Accent */}
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8]">
-              <span>View Transparent Pricing</span>
+            {/* Bottom Action */}
+            <Link
+              to="/get-started"
+              className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#1747E8] hover:text-blue-800 transition-colors"
+            >
+              <span>Request Custom Tier Pricing</span>
               <span>→</span>
-            </div>
+            </Link>
           </div>
 
         </div>

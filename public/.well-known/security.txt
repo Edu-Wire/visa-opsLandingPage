@@ -1,0 +1,6 @@
+Contact: mailto:support@vyxel.com
+Contact: https://visaops.digi-wire.com/contact#support
+Policy: https://visaops.digi-wire.com/security#disclosure
+Preferred-Languages: en
+Canonical: https://visaops.digi-wire.com/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z

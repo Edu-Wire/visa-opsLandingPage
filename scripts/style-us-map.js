@@ -294,8 +294,8 @@ const overlay = `
 
 svg = svg.replace('</svg>', overlay + '</svg>');
 
-// Adjust viewBox to focus cleanly on lower 48 states
-svg = svg.replace(/<svg[\s\S]*?>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 30 870 530" width="100%" height="100%">');
+// Adjust viewBox to frame all lower 48 states with comfortable padding
+svg = svg.replace(/<svg[\s\S]*?>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 595" width="100%" height="100%">');
 
 fs.writeFileSync('public/images/us-map-styled.svg', svg);
 console.log('Successfully generated high-parabolic jump trajectory + 3D glowing oval discs!');

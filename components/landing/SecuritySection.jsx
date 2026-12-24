@@ -1,5 +1,6 @@
 
 import React, { useRef, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   Database,
   KeyRound,
@@ -203,12 +204,12 @@ export function SecuritySection() {
 
         {/* Bottom Center Pill CTA */}
         <div className="mt-10 sm:mt-12 text-center">
-          <a
-            href="/security"
+          <Link
+            to="/security"
             className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#102A56] text-white hover:bg-[#1747E8] font-bold text-xs sm:text-sm shadow-md hover:shadow-xl transition-all duration-200 active:scale-95 cursor-pointer"
           >
             Explore Complete Security Architecture →
-          </a>
+          </Link>
         </div>
 
       </div>

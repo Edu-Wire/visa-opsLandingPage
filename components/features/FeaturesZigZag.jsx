@@ -1,26 +1,18 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Workflow,
   ShieldCheck,
   MessageSquare,
   Lock,
   CheckCircle2,
-  AlertCircle,
   Clock,
   ArrowRight,
-  FileText,
-  User,
   Check,
   X,
-  FileCheck,
-  Send,
-  Sparkles,
-  Phone,
-  Layers,
   ChevronRight,
   Copy,
-  MoreHorizontal,
 } from "lucide-react";
 
 export function FeaturesZigZag({ onOpenDemo, onOpenCreateWorkspace }) {
@@ -79,13 +71,13 @@ export function FeaturesZigZag({ onOpenDemo, onOpenCreateWorkspace }) {
             </ul>
 
             <div className="pt-2">
-              <button
-                onClick={onOpenDemo}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#1747E8] hover:text-blue-800 transition-colors group cursor-pointer"
+              <Link
+                to="/workflow"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#1747E8] hover:text-blue-800 transition-colors group"
               >
                 <span>Explore Workflow DAG Architecture</span>
                 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -222,9 +214,6 @@ export function FeaturesZigZag({ onOpenDemo, onOpenCreateWorkspace }) {
                   <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                     OCR Completed
                   </span>
-                  <button className="text-slate-400 hover:text-slate-600 p-1">
-                    <MoreHorizontal className="w-4 h-4" />
-                  </button>
                 </div>
               </div>
 
@@ -482,13 +471,13 @@ export function FeaturesZigZag({ onOpenDemo, onOpenCreateWorkspace }) {
             </ul>
 
             <div className="pt-2">
-              <a
-                href="/governance"
+              <Link
+                to="/governance"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1747E8] hover:text-blue-800 transition-colors group cursor-pointer"
               >
                 <span>Explore Document Governance</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -497,7 +486,7 @@ export function FeaturesZigZag({ onOpenDemo, onOpenCreateWorkspace }) {
         {/* =========================================================================
             FEATURE 3: Automation & WhatsApp (Text Left, UI Right)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div id="whatsapp" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Left Text Column */}
           <div className="lg:col-span-5 space-y-5">

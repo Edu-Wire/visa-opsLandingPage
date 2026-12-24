@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /demo
+Disallow: /404
+
+Sitemap: https://visaops.digi-wire.com/sitemap.xml

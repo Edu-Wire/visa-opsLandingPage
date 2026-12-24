@@ -1,7 +1,8 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 
-export function PlatformModules({ onOpenDemo }) {
+export function PlatformModules() {
   return (
     <section id="platform" className="py-8 sm:py-12 lg:py-14 bg-white">
       {/* 1440px Wide Screen Container matching Reference Width */}
@@ -38,6 +39,8 @@ export function PlatformModules({ onOpenDemo }) {
                 <img
                   src="/images/vyxel-integrations-laptop.jpg"
                   alt="Vyxel All-in-One Operations Workspace Mockup"
+                  width="1200"
+                  height="800"
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.015]"
                 />
               </div>
@@ -53,30 +56,27 @@ export function PlatformModules({ onOpenDemo }) {
 
               {/* Main Subtitle Description */}
               <p className="mt-6 text-[#4A5568] text-[15px] sm:text-[16px] leading-[1.65] font-sans max-w-lg">
-                Vyxel converges visa case management, compliance governance, automated communication, and internal workforce HR into one unified multi-tenant architecture.
+                Vyxel converges visa case management, OCR verification, Vyxel Sign candidate contracts, Vyxel Connect WhatsApp automation, and UAE WPS workforce HR into one unified multi-tenant architecture.
               </p>
 
               <p className="mt-4 text-[#4A5568] text-[15px] sm:text-[16px] leading-[1.65] font-sans max-w-lg">
-                Eliminate isolated spreadsheets, scattered WhatsApp threads, and disconnected HR tools. Enable seamless data flow and zero compliance errors across your entire operational team.
+                Eliminate isolated spreadsheets, scattered WhatsApp threads, and disconnected HR tools across your Dubai, Abu Dhabi, and GCC operational teams.
               </p>
 
-              {/* Pill Outline CTA Button */}
+              {/* Pill Outline Link to /features */}
               <div className="mt-8 sm:mt-10 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onOpenDemo}
+                <Link
+                  to="/features"
                   className="inline-flex items-center justify-center px-8 py-3 rounded-full border border-[#102A56] text-[#102A56] text-sm font-semibold hover:bg-[#102A56] hover:text-white transition-all duration-200 shadow-sm active:scale-95 bg-white/50"
                 >
                   Explore All Modules
-                </button>
+                </Link>
               </div>
 
             </div>
           </div>
 
         </div>
-
-
 
       </div>
     </section>
