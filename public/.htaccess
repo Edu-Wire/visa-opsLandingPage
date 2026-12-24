@@ -1,15 +1,25 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Serve existing files and directories directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # Normalize trailing slashes on non-root URLs to match canonical links
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Redirect legacy /demo alias to /get-started
+  RewriteRule ^demo/?$ /get-started [R=301,L]
+
+  # Serve existing static files directly (assets, robots.txt, sitemap.xml, llms.txt, *.html)
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # Route all other URLs to index.html for React Router SPA
-  RewriteRule ^ index.html [L]
+  # Serve pre-rendered flat HTML pages for clean URLs (e.g. /solutions -> /solutions.html)
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ /$1.html [L]
+
+  # All unknown routes fall through to Apache HTTP 404 (ErrorDocument 404 /404.html)
 </IfModule>

@@ -6,6 +6,7 @@ import { ProblemSection } from "@/components/landing/ProblemSection";
 import { PlatformModules } from "@/components/landing/PlatformModules";
 import { ComplianceMapBanner } from "@/components/landing/ComplianceMapBanner";
 import { SecuritySection } from "@/components/landing/SecuritySection";
+import { FAQSection } from "@/components/landing/FAQSection";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { CreateWorkspaceModal } from "@/components/landing/modals/CreateWorkspaceModal";
@@ -39,11 +40,13 @@ export default function HomePage() {
 
       <ProblemSection />
 
-      <PlatformModules onOpenDemo={openDemo} />
+      <PlatformModules />
 
-      <ComplianceMapBanner onOpenDemo={openDemo} />
+      <ComplianceMapBanner />
 
       <SecuritySection />
+
+      <FAQSection />
 
       <FinalCTA
         onOpenCreateWorkspace={openCreateWorkspace}

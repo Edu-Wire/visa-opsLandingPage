@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -9,7 +8,9 @@ import {
   ArrowRight,
   Sparkles,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
+import { submitContactEnquiry } from "@/src/services/api";
 
 export function CreateWorkspaceModal({ isOpen, onClose }) {
   const [step, setStep] = useState(1);
@@ -19,33 +20,69 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
     region: "dubai",
     teamSize: "10-50",
     workloadType: "visa",
+    adminName: "",
     adminEmail: "",
+    adminPhone: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [requestRef, setRequestRef] = useState("VX-UAE-84920");
 
-  const handleNext = (e) => {
+  const mapTeamSizeToCounsellors = (size) => {
+    if (size === "1-10") return "1-5";
+    if (size === "10-50") return "16-50";
+    return "50+";
+  };
+
+  const handleNext = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
+
     if (step === 1) {
       if (!formData.agencyName) return;
       setStep(2);
-    } else if (step === 2) {
+      return;
+    }
+
+    if (step === 2) {
       setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
+      try {
+        await submitContactEnquiry({
+          product: "vyxel_crm",
+          name: formData.adminName || formData.agencyName,
+          email: formData.adminEmail,
+          phone: formData.adminPhone,
+          company: formData.agencyName,
+          representation: formData.workloadType,
+          counsellors: mapTeamSizeToCounsellors(formData.teamSize),
+          services: `${formData.workloadType} (${formData.region})`,
+          message: `[WORKSPACE SANDBOX REQUEST] Requested subdomain: ${formData.subdomain || "agency"}.vyxel.ops | Jurisdiction: ${formData.region} | Team Size: ${formData.teamSize}`,
+        });
+        setRequestRef(`VX-${Math.floor(10000 + Math.random() * 90000)}-UAE`);
         setStep(3);
-      }, 1000);
+      } catch (err) {
+        setErrorMessage(
+          err?.message ||
+            "Unable to submit workspace provisioning request. Please check your details and try again."
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
   const handleReset = () => {
     setStep(1);
+    setErrorMessage("");
     setFormData({
       agencyName: "",
       subdomain: "",
       region: "dubai",
       teamSize: "10-50",
       workloadType: "visa",
+      adminName: "",
       adminEmail: "",
+      adminPhone: "",
     });
     onClose();
   };
@@ -55,7 +92,9 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
       isOpen={isOpen}
       onClose={handleReset}
       title={
-        step === 3 ? "Workspace Provisioned" : "Provision Your Vyxel Workspace"
+        step === 3
+          ? "Workspace Request Submitted"
+          : "Request Your Vyxel Workspace"
       }
       maxWidth="max-w-lg"
     >
@@ -63,7 +102,9 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
         <form onSubmit={handleNext} className="space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="brand">Step 1 of 2</Badge>
-            <span className="text-xs text-[#64748B] font-medium">Organization & Tenancy</span>
+            <span className="text-xs text-[#64748B] font-medium">
+              Organization &amp; Tenancy
+            </span>
           </div>
 
           <div>
@@ -83,6 +124,7 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
                     .toLowerCase()
                     .replace(/[^a-z0-9]/g, "-")
                     .replace(/-+/g, "-")
+                    .replace(/^-|-$/g, "")
                     .slice(0, 24);
                   setFormData({ ...formData, agencyName: val, subdomain: slug });
                 }}
@@ -93,7 +135,7 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
 
           <div>
             <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-1.5">
-              Dedicated Workspace Subdomain
+              Preferred Workspace Subdomain
             </label>
             <div className="flex items-center bg-white border border-[#E2E8F0] rounded-lg overflow-hidden focus-within:border-[#1747E8]">
               <span className="pl-3.5 pr-1 text-[#64748B] text-sm font-mono select-none">
@@ -114,7 +156,7 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
               </span>
             </div>
             <p className="mt-1 text-[11px] text-[#64748B]">
-              Isolated multi-tenant container with dedicated encryption boundary.
+              Isolated multi-tenant environment with dedicated encryption boundary.
             </p>
           </div>
 
@@ -130,9 +172,9 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
                 }
                 className="w-full px-3 py-2.5 bg-white border border-[#E2E8F0] rounded-lg text-xs text-[#172B4D] focus:outline-none focus:border-[#1747E8]"
               >
-                <option value="dubai">Dubai & UAE (Inside/Outside)</option>
-                <option value="gcc">GCC & Middle East</option>
-                <option value="uk-eu">UK & Europe</option>
+                <option value="dubai">Dubai &amp; UAE (MOHRE / ICP)</option>
+                <option value="gcc">GCC &amp; Middle East (Qiwa / MoL)</option>
+                <option value="uk-eu">UK &amp; Europe</option>
                 <option value="global">Global Consultancies</option>
               </select>
             </div>
@@ -172,24 +214,33 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
         <form onSubmit={handleNext} className="space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="brand">Step 2 of 2</Badge>
-            <span className="text-xs text-[#64748B] font-medium">Modules & Administrator</span>
+            <span className="text-xs text-[#64748B] font-medium">
+              Modules &amp; Administrator
+            </span>
           </div>
+
+          {errorMessage && (
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
 
           <div>
             <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-2">
               Select Operational Focus
             </label>
-            <div className="grid grid-cols-1 gap-2.5">
+            <div className="grid grid-cols-1 gap-2">
               {[
                 {
                   id: "visa",
-                  title: "Visa Processing & Immigration Agency",
-                  desc: "Case DAGs, Maker-Checker document review, WhatsApp automation.",
+                  title: "Visa Processing & Typing Center",
+                  desc: "MOHRE/ICP case DAGs, Maker-Checker document review, WhatsApp alerts.",
                 },
                 {
                   id: "manpower",
                   title: "Manpower Outsourcing & Staffing",
-                  desc: "Batch candidate intake, biometric HRMS, attendance & payroll.",
+                  desc: "Batch candidate intake, biometric HRMS, attendance & WPS payroll.",
                 },
                 {
                   id: "hybrid",
@@ -197,49 +248,85 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
                   desc: "Visa processing, document governance, HRMS, multi-branch operations.",
                 },
               ].map((opt) => (
-                <div
+                <label
                   key={opt.id}
-                  onClick={() =>
-                    setFormData({ ...formData, workloadType: opt.id })
-                  }
-                  className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  className={`p-3 rounded-xl border cursor-pointer transition-all block ${
                     formData.workloadType === opt.id
                       ? "bg-[#EEF4FF] border-[#1747E8] text-[#102A56]"
                       : "bg-[#F7F9FC] border-[#E2E8F0] hover:border-[#CBD5E1] text-[#172B4D]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#102A56]">{opt.title}</span>
+                    <span className="text-xs font-bold text-[#102A56]">
+                      {opt.title}
+                    </span>
                     <input
                       type="radio"
+                      name="workloadType"
+                      value={opt.id}
                       checked={formData.workloadType === opt.id}
-                      onChange={() => {}}
+                      onChange={() =>
+                        setFormData({ ...formData, workloadType: opt.id })
+                      }
                       className="accent-[#1747E8]"
                     />
                   </div>
                   <p className="mt-1 text-[11px] text-[#64748B]">{opt.desc}</p>
-                </div>
+                </label>
               ))}
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-1">
+                Admin Full Name
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="Tariq Al-Nuaimi"
+                value={formData.adminName}
+                onChange={(e) =>
+                  setFormData({ ...formData, adminName: e.target.value })
+                }
+                className="w-full px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#172B4D] focus:outline-none focus:border-[#1747E8]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-1">
+                Phone / WhatsApp
+              </label>
+              <input
+                type="tel"
+                required
+                placeholder="+971 50 123 4567"
+                value={formData.adminPhone}
+                onChange={(e) =>
+                  setFormData({ ...formData, adminPhone: e.target.value })
+                }
+                className="w-full px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#172B4D] focus:outline-none focus:border-[#1747E8]"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-[#102A56] uppercase tracking-wider mb-1">
               Work Email (Admin Account)
             </label>
             <input
               type="email"
               required
-              placeholder="operations.lead@company.com"
+              placeholder="operations.lead@company.ae"
               value={formData.adminEmail}
               onChange={(e) =>
                 setFormData({ ...formData, adminEmail: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#172B4D] focus:outline-none focus:border-[#1747E8]"
+              className="w-full px-3.5 py-2 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#172B4D] focus:outline-none focus:border-[#1747E8]"
             />
           </div>
 
-          <div className="flex gap-3 pt-3">
+          <div className="flex gap-3 pt-2">
             <Button
               type="button"
               variant="outline"
@@ -255,7 +342,7 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
               className="w-2/3"
               icon={isSubmitting ? Sparkles : ShieldCheck}
             >
-              {isSubmitting ? "Provisioning..." : "Initialize Workspace"}
+              {isSubmitting ? "Submitting..." : "Provision Workspace"}
             </Button>
           </div>
         </form>
@@ -269,38 +356,42 @@ export function CreateWorkspaceModal({ isOpen, onClose }) {
 
           <div>
             <h4 className="text-lg font-bold text-[#102A56]">
-              Workspace Initialized Successfully
+              Workspace Provisioning Queued
             </h4>
             <p className="text-xs text-[#64748B] mt-1 max-w-sm mx-auto">
-              Your tenant sandbox has been generated with strict data isolation
-              and default Dubai C4 workflow templates.
+              Your onboarding request has been sent to our solutions engineering team. Sandbox access for{" "}
+              <span className="font-mono text-[#1747E8]">{formData.adminEmail}</span> will be activated shortly.
             </p>
           </div>
 
           <div className="bg-[#F7F9FC] p-4 rounded-xl border border-[#E2E8F0] text-left space-y-2 font-mono text-xs">
             <div className="flex justify-between items-center text-[#64748B]">
-              <span>Tenant ID:</span>
-              <span className="text-[#1747E8] font-bold">VX-T84920-UAE</span>
+              <span>Request Ref:</span>
+              <span className="text-[#1747E8] font-bold">{requestRef}</span>
             </div>
             <div className="flex justify-between items-center text-[#64748B]">
-              <span>Access Endpoint:</span>
+              <span>Reserved Subdomain:</span>
               <span className="text-[#18A875] font-semibold">
                 https://{formData.subdomain || "apex-ops"}.vyxel.ops
               </span>
             </div>
             <div className="flex justify-between items-center text-[#64748B]">
               <span>Work Scope:</span>
-              <span className="text-[#102A56] font-semibold">ALL_COMPANY (Admin)</span>
+              <span className="text-[#102A56] font-semibold">
+                ALL_COMPANY (Admin)
+              </span>
             </div>
             <div className="flex justify-between items-center text-[#64748B]">
-              <span>Security Guard:</span>
-              <span className="text-[#1747E8] font-semibold">Tenant-Aware JWT + AWS S3</span>
+              <span>Default Templates:</span>
+              <span className="text-[#1747E8] font-semibold">
+                Dubai C4 &amp; UAE MOHRE
+              </span>
             </div>
           </div>
 
           <div className="pt-2">
             <Button variant="primary" onClick={handleReset} className="w-full">
-              Enter Workspace Demo Console
+              Done
             </Button>
           </div>
         </div>

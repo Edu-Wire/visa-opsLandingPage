@@ -1,12 +1,13 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 
-export function ComplianceMapBanner({ onOpenDemo }) {
+export function ComplianceMapBanner() {
   return (
     <section className="py-6 sm:py-10 bg-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Deep Dark Navy Card matching Fintech Reference 1:1 */}
+        {/* Deep Dark Navy Card matching Fintech Reference */}
         <div className="relative rounded-[28px] sm:rounded-[36px] bg-[linear-gradient(135deg,#03132B_0%,#061F44_45%,#0A2A5A_100%)] border border-[#14396D] p-6 sm:p-10 lg:p-14 overflow-hidden shadow-[0_20px_60px_rgba(3,19,43,0.3)]">
           
           {/* Subtle Ambient Radial Glow */}
@@ -34,9 +35,9 @@ export function ComplianceMapBanner({ onOpenDemo }) {
             {/* Left Column: Editorial Headline, Subtitle & White Pill CTA */}
             <div className="lg:col-span-5 flex flex-col justify-center">
               
-              {/* Editorial Serif Headline matching Reference Image */}
+              {/* Editorial Serif Headline */}
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif text-white font-normal leading-[1.18] tracking-tight">
-                Your State-by-State Visa & Compliance Reference Guide
+                Your State-by-State Visa &amp; Compliance Reference Guide
               </h2>
 
               {/* Subtitle Description */}
@@ -44,15 +45,14 @@ export function ComplianceMapBanner({ onOpenDemo }) {
                 Prevailing wage determinations, USCIS service center rules, state DOL filing guidelines, and consular requirements — everything you need to stay compliant, in one place.
               </p>
 
-              {/* White Pill Button matching Reference */}
+              {/* White Pill Link to Governance */}
               <div className="mt-8 sm:mt-10 flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onOpenDemo}
+                <Link
+                  to="/governance"
                   className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-[#061F44] text-sm font-semibold hover:bg-[#EEF4FF] transition-all duration-200 shadow-lg hover:shadow-xl active:scale-95"
                 >
                   Browse Regulations
-                </button>
+                </Link>
               </div>
 
             </div>
@@ -63,6 +63,8 @@ export function ComplianceMapBanner({ onOpenDemo }) {
                 <img
                   src="/images/us-map-styled.svg"
                   alt="Custom USA State-by-State SVG Vector Map with Connected Routes"
+                  width="945"
+                  height="595"
                   className="w-full h-full object-contain filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.4)]"
                 />
               </div>

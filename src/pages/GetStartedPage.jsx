@@ -5,7 +5,7 @@ import { Footer } from "@/components/landing/Footer";
 import { CreateWorkspaceModal } from "@/components/landing/modals/CreateWorkspaceModal";
 import { DemoModal } from "@/components/landing/modals/DemoModal";
 
-export default function GetStartedPage() {
+export default function GetStartedPage({ mode = "demo" }) {
   const [isCreateWorkspaceOpen, setIsCreateWorkspaceOpen] = useState(false);
   const [isDemoOpen, setIsDemoOpen] = useState(false);
 
@@ -24,7 +24,7 @@ export default function GetStartedPage() {
       />
 
       {/* Main Get Started / Sales Demo Section */}
-      <GetStartedSection />
+      <GetStartedSection mode={mode} />
 
       {/* Enterprise Footer */}
       <Footer

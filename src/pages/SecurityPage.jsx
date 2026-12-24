@@ -3,6 +3,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { SecurityHero } from "@/components/security/SecurityHero";
 import { SecurityPillars } from "@/components/security/SecurityPillars";
 import { SecurityComplianceCertifications } from "@/components/security/SecurityComplianceCertifications";
+import { SecurityVulnerabilityDisclosure } from "@/components/security/SecurityVulnerabilityDisclosure";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { CreateWorkspaceModal } from "@/components/landing/modals/CreateWorkspaceModal";
@@ -41,6 +42,9 @@ export default function SecurityPage() {
       <SecurityComplianceCertifications
         onOpenDemo={openDemo}
       />
+
+      {/* Responsible Vulnerability Disclosure & Security Contact */}
+      <SecurityVulnerabilityDisclosure />
 
       {/* Enterprise Bottom Conversion CTA */}
       <FinalCTA
